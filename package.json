@@ -1,0 +1,27 @@
+{
+  "name": "secret-number",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multiplayer recreation of the Secret Number deduction game, with a server-authoritative rules engine.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "vite": "^5.4.11"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}

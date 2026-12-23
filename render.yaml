@@ -1,0 +1,17 @@
+# Render Blueprint (optional). Creates ONE Web Service that serves the built client and the game server.
+services:
+  - type: web
+    name: secret-number
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1   # game rooms live in memory: do not scale beyond one instance
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MAX_ROOMS
+        value: 200
+      - key: ROOM_TTL_MINUTES
+        value: 120
